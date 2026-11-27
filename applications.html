@@ -236,7 +236,7 @@
     tbd:     { label: "발표일 미정", cls: "tbd" },
     paused:  { label: "중지", cls: "paused" }
   };
-  var CATS = ["전체", "공모전", "설문·조사", "퀴즈", "투표·심사", "체험단", "경품·이벤트"];
+  var CATS = ["전체", "공모전", "설문·조사", "퀴즈", "투표·심사", "경품·이벤트"];
   var state = { q: "", status: "all", cat: "전체", date: null, items: [], channels: [] };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -373,6 +373,14 @@
     var box = $("list");
     box.innerHTML = "";
     var rows = filtered();
+    if (state.status === "won") {
+      state.channels.forEach(function (ch) {
+        if (!ch.won) return;
+        rows.push({ n: ch.n + (ch.p ? " — " + ch.p : ""), c: "체험단", st: "won",
+                    p: "", m: "체험단 " + ch.cnt.toLocaleString() + "건 응모 중 당첨 " + ch.won + "건 · " + ch.m,
+                    a: ch.a || "", s: ch.s });
+      });
+    }
     $("shown").textContent = rows.length.toLocaleString() + "건 표시";
     if (!rows.length) { box.appendChild(el("div", "empty", "조건에 맞는 항목이 없어요.")); return; }
 
